@@ -1,43 +1,38 @@
-// Дані
-const PERSON_FULL_NAME = 'NOEL TAYLOR';
+// Шлях до файлу з даними (відносно index.html)
+const DATA_URL = 'data.json';
 
-const experienceData = [
-  {
-    title: 'SENIOR WEB DESIGNER',
-    period: '2020 -Present',
-    company: 'Creative Agency / Chicago',
-    text: "Lorem Ipsum has been the industry's standard dummy text ever since 1500s, when unknown printer took a galley of type."
-  },
-  {
-    title: 'GRAPHIC DESIGNER',
-    period: '2015 -2020',
-    company: 'Creative Market / Chicago',
-    text: "Lorem Ipsum has been the industry's standard dummy text ever since 1500s, when unknown printer took a galley of type."
-  },
-  {
-    title: 'MARKETING MANAGER',
-    period: '2013 -2015',
-    company: 'Manufacturing Agency / NJ',
-    text: "Lorem Ipsum has been the industry's standard dummy text ever since 1500s, when unknown printer took a galley of type."
-  }
-];
-
-const skillsData = [
-  { name: 'Adobe Photoshop',      level: 80 },
-  { name: 'Adobe Illustrator',    level: 75 },
-  { name: 'Microsoft Word',       level: 90 },
-  { name: 'Microsoft Powerpoint', level: 85 },
-  { name: 'HTML-5/CSS-3',         level: 70 }
-];
-
-// Завдання 1: запис імені як текст (без HTML)
-function setPersonName(elementId, fullName) {
-  const element = document.getElementById(elementId);
-  if (!element) return;
-  element.textContent = fullName;
+// Завдання 2: завантаження даних через AJAX (Fetch API)
+function loadData(url) {
+  return fetch(url).then((response) => {
+    if (!response.ok) {
+      throw new Error(`Помилка завантаження: ${response.status}`);
+    }
+    return response.json(); // розбір JSON в об'єкт
+  });
 }
 
-// Завдання 3: генерація розмітки з масивів
+// Службове повідомлення про помилку
+function showError(message) {
+  const box = document.getElementById('dataError');
+  if (!box) return;
+
+  box.textContent = message;
+  box.classList.remove('d-none');
+}
+
+// Запис тексту в елемент (без HTML)
+function setText(elementId, text) {
+  const element = document.getElementById(elementId);
+  if (!element) return;
+  element.textContent = text;
+}
+
+// Завдання 3: повне ім'я з полів firstName і lastName
+function setPersonName(elementId, person) {
+  setText(elementId, `${person.firstName} ${person.lastName}`);
+}
+
+// Генерація розмітки з масиву
 function renderExperience(containerId, items) {
   const container = document.getElementById(containerId);
   if (!container) return;
@@ -76,13 +71,13 @@ function renderSkills(containerId, items) {
   container.insertAdjacentHTML('beforeend', markup);
 }
 
-// Завдання 2: згортання/розгортання блоків (обробник на самій стрілці)
+// Згортання/розгортання блоків (ЛР4)
 function toggleSection(arrow) {
   const body = document.getElementById(arrow.dataset.target);
   if (!body) return;
 
-  const isHidden = body.classList.toggle('is-hidden'); // службовий клас видимості
-  arrow.classList.toggle('is-flipped', isHidden);      // клас з обертанням стрілки
+  const isHidden = body.classList.toggle('is-hidden');
+  arrow.classList.toggle('is-flipped', isHidden);
   arrow.setAttribute('aria-expanded', String(!isHidden));
 }
 
@@ -94,8 +89,17 @@ function initToggles() {
 
 // Запуск після завантаження документа
 document.addEventListener('DOMContentLoaded', () => {
-  setPersonName('personName', PERSON_FULL_NAME);
-  renderExperience('experience-list', experienceData);
-  renderSkills('skills-list', skillsData);
   initToggles();
+
+  loadData(DATA_URL)
+    .then((data) => {
+      setPersonName('personName', data.person);
+      setText('personTitle', data.person.title);
+      renderExperience('experience-list', data.jobs);
+      renderSkills('skills-list', data.skills);
+    })
+    .catch((error) => {
+      console.error(error);
+      showError('Не вдалося завантажити дані. Запустіть сторінку через локальний сервер.');
+    });
 });

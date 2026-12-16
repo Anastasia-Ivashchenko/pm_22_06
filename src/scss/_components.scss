@@ -44,3 +44,10 @@
     transform: translate(-50%, calc(-50% - 2px)) rotate(45deg);    // згорнуто: вниз
   }
 }
+
+// Службове повідомлення про помилку завантаження даних
+.data-error {
+  max-width: $resume-max-width;
+  margin: 0 auto $base-spacing;
+  text-align: center;
+}

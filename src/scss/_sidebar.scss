@@ -40,12 +40,14 @@ aside {
     font-weight: $font-weight-extrabold;
     line-height: 1.1;
     letter-spacing: $letter-spacing-name;
+    text-transform: uppercase;
   }
 
   .resume-subtitle {
     margin-bottom: $subtitle-gap;
     font-size: $font-size-subtitle;
     letter-spacing: $letter-spacing-subtitle;
+    text-transform: uppercase;
   }
 
   .avatar {

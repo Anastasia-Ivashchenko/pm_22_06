@@ -5,7 +5,7 @@ const cssnano = require('gulp-cssnano');
 const concat = require('gulp-concat');
 const uglify = require('gulp-uglify');
 const imagemin = require('gulp-imagemin');
-const rename = require('gulp-rename'); // Додано для перейменування у index.min.css
+const rename = require('gulp-rename');
 const browserSync = require('browser-sync').create();
 
 // Таски для Bootstrap (Лабораторна №2)
@@ -30,12 +30,12 @@ function html() {
     .pipe(browserSync.stream());
 }
 
-// 2. Компiляція SCSS у CSS (Лабораторна №3: беремо main.scss і робимо index.min.css)
+// 2. Компіляція SCSS у CSS (Лабораторна №3)
 function styles() {
   return src('src/scss/main.scss')
     .pipe(sass().on('error', sass.logError))
     .pipe(cssnano())
-    .pipe(rename('index.min.css')) // Обов'язкова вимога ЛР3
+    .pipe(rename('index.min.css'))
     .pipe(dest('dist/css'))
     .pipe(browserSync.stream());
 }
@@ -57,7 +57,14 @@ function images() {
     .pipe(browserSync.stream());
 }
 
-// 5. Автоматична синхронізація з браузером
+// 5. Копіювання даних (Лабораторна №5)
+function copyData() {
+  return src('src/data.json')
+    .pipe(dest('dist'))
+    .pipe(browserSync.stream());
+}
+
+// 6. Автоматична синхронізація з браузером
 function server() {
   browserSync.init({
     server: {
@@ -66,12 +73,13 @@ function server() {
   });
 }
 
-// 6. Створення Watcher (відслідковування змін)
+// 7. Відслідковування змін
 function watching() {
   watch(['src/*.html', 'src/app/**/*.html'], html);
-  watch(['src/scss/**/*.scss'], styles); // Стежить за будь-якими змінами в SCSS файлах
+  watch(['src/scss/**/*.scss'], styles);
   watch(['src/js/**/*.js'], scripts);
   watch(['src/imgs/**/*'], images);
+  watch(['src/data.json'], copyData);
 }
 
 // Експорт тасків
@@ -81,11 +89,12 @@ exports.html = html;
 exports.styles = styles;
 exports.scripts = scripts;
 exports.images = images;
+exports.copyData = copyData;
 exports.watch = watching;
 
 // Основна таска за замовчуванням
 exports.default = series(
   parallel(bootstrapCss, bootstrapJs),
-  parallel(html, styles, scripts, images),
+  parallel(html, styles, scripts, images, copyData),
   parallel(server, watching)
 );

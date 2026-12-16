@@ -18,6 +18,8 @@
 </head>
 <body class="bg-light py-4">
 
+  <div id="dataError" class="alert alert-danger data-error d-none" role="alert"></div>
+
   <div class="container resume-container shadow-lg p-0 overflow-hidden">
     <div class="row g-0">
       <aside class="col-md-5 text-center">
@@ -28,7 +30,7 @@
   <div class="sidebar-content">
     <header class="profile">
   <h1 class="resume-name" id="personName"></h1>
-  <p class="resume-subtitle">GRAPHIC &amp; WEB DESIGNER</p>
+  <p class="resume-subtitle" id="personTitle"></p>
 
   <div class="d-flex justify-content-center">
     <div class="avatar rounded-circle">
@@ -60,6 +62,7 @@
           aria-label="Згорнути або розгорнути: EDUCATION"></button>
 </h2>
 
+
   <div class="section-body" id="education-body">
     <div class="info-block">
       <h3>STANFORD UNIVERSITY</h3>
@@ -85,6 +88,7 @@
           aria-expanded="true" aria-controls="references-body"
           aria-label="Згорнути або розгорнути: REFERENCES"></button>
 </h2>
+
 
   <div class="section-body" id="references-body">
     <div class="info-block card border-0 bg-transparent">
@@ -120,6 +124,7 @@
           aria-label="Згорнути або розгорнути: ABOUT ME"></button>
 </h2>
 
+
   <div class="section-body" id="about-body">
     <p class="about-text">
       Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged.
@@ -138,6 +143,7 @@
           aria-label="Згорнути або розгорнути: JOB EXPERIENCE"></button>
 </h2>
 
+
   <div class="section-body" id="experience-body">
     <div id="experience-list"></div>
   </div>
@@ -153,6 +159,7 @@
           aria-expanded="true" aria-controls="skills-body"
           aria-label="Згорнути або розгорнути: SKILLS"></button>
 </h2>
+
 
   <div class="section-body" id="skills-body">
     <div class="skills-grid row g-0" id="skills-list"></div>
@@ -172,6 +179,7 @@
           aria-label="Згорнути або розгорнути: LANGUAGE"></button>
 </h2>
 
+
     <div class="section-body" id="language-body">
       <div class="compact-list compact-list--language row g-0">
         <div class="col-6 compact-item"><span class="teal-bullet"></span>ENGLISH</div>
@@ -190,6 +198,7 @@
           aria-expanded="true" aria-controls="hobbies-body"
           aria-label="Згорнути або розгорнути: HOBBIES"></button>
 </h2>
+
 
     <div class="section-body" id="hobbies-body">
       <div class="compact-list row g-0">
